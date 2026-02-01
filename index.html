@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Thadchi Rivaa 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #b03060;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+      animation: fadeIn 1s ease;
+      position: relative;
+    }
+
+    h1 {
+      margin-bottom: 0.6rem;
+      font-size: 1.8rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    button {
+      background: #ff69b4;
+      border: none;
+      color: white;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 1rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      background: #ff4fa3;
+      transform: scale(1.05);
+    }
+
+    .no-btn {
+      background: #ffc0d9;
+      color: #b03060;
+      position: absolute;
+    }
+
+    .heart {
+      font-size: 2.5rem;
+      cursor: pointer;
+      animation: float 2s infinite ease-in-out;
+      margin: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .sparkle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: pink;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkle 1s linear forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes sparkle {
+      to {
+        transform: translateY(-100px) scale(0);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Hey Thadchi Rivaa 💕</h1>
+    <p>
+      I know we’re miles apart…  
+      but I made something just for you.
+    </p>
+    <button onclick="nextStep()">Click me 💗</button>
+  </div>
+
+  <!-- SOUND -->
+  <audio id="yesSound">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- CONFETTI LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    let step = 0;
+    let heartsClicked = 0;
+
+    function nextStep() {
+      const card = document.getElementById("card");
+
+      if (step === 0) {
+        card.innerHTML = `
+          <h1>Thadchi Rivaa 🌍</h1>
+          <p>
+            Long distance isn’t easy…  
+            but you make everything feel worth it.
+          </p>
+          <button onclick="nextStep()">Keep going 💞</button>
+        `;
+      }
+
+      else if (step === 1) {
+        card.innerHTML = `
+          <h1>Tap the hearts 💖</h1>
+          <p>Each one hides something true.</p>
+          <div>
+            <span class="heart" onclick="reveal(this)">💗</span>
+            <span class="heart" onclick="reveal(this)">💓</span>
+            <span class="heart" onclick="reveal(this)">💞</span>
+          </div>
+          <button class="hidden" id="continueBtn" onclick="nextStep()">Next 💘</button>
+        `;
+      }
+
+      else if (step === 2) {
+        card.innerHTML = `
+          <h1>One last thing… 💌</h1>
+          <p>I’ve been wanting to ask you this.</p>
+          <button onclick="nextStep()">I’m ready 💕</button>
+        `;
+      }
+
+      else if (step === 3) {
+        card.innerHTML = `
+          <h1>Thadchi Rivaa 🌹</h1>
+          <p>Will you be my Valentine? 💖</p>
+          <button onclick="yes()">YES 💘</button>
+          <button class="no-btn" id="noBtn" onmouseover="runAway()">No 🙈</button>
+        `;
+        positionNoButton();
+      }
+
+      step++;
+    }
+
+    function reveal(el) {
+      if (!el.classList.contains("clicked")) {
+        el.classList.add("clicked");
+        heartsClicked++;
+
+        const msgs = ["I miss you", "I adore you", "I choose you"];
+        el.textContent = msgs[heartsClicked - 1];
+
+        if (heartsClicked === 3) {
+          document.getElementById("continueBtn").classList.remove("hidden");
+        }
+      }
+    }
+
+    function yes() {
+      document.getElementById("yesSound").play();
+
+      confetti({
+        particleCount: 180,
+        spread: 120,
+        origin: { y: 0.6 }
+      });
+
+      sparkleBurst();
+
+      document.getElementById("card").innerHTML = `
+        <h1>YAY 💕</h1>
+        <p>
+          Thadchi Rivaa,<br>
+          you just made my heart so happy 💖<br><br>
+          Happy Valentine’s Day 😋
+        </p>
+      `;
+    }
+
+    function sparkleBurst() {
+      for (let i = 0; i < 40; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = Math.random() * window.innerWidth + "px";
+        s.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1000);
+      }
+    }
+
+    function positionNoButton() {
+      const noBtn = document.getElementById("noBtn");
+      noBtn.style.top = "65%";
+      noBtn.style.left = "55%";
+    }
+
+    function runAway() {
+      const noBtn = document.getElementById("noBtn");
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 150 - 75;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+
+</body>
+</html>
